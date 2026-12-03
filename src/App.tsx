@@ -10,7 +10,7 @@ import { StyleGuide } from '@/pages/StyleGuide'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="entrar" element={<Entrar />} />
         <Route element={<AppShell />}>
