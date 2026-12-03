@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from '@/components/layout'
 import { AssistenteAna } from '@/pages/assistente/AssistenteAna'
 import { EmDesenvolvimento } from '@/pages/EmDesenvolvimento'
@@ -12,9 +12,10 @@ export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
+        <Route index element={<Navigate to="/entrar" replace />} />
         <Route path="entrar" element={<Entrar />} />
         <Route element={<AppShell />}>
-          <Route index element={<PainelPje />} />
+          <Route path="inicio" element={<PainelPje />} />
           <Route path="assistente" element={<AssistenteAna />} />
           <Route path="indicadores" element={<PainelIndicadores />} />
           <Route path="meus-prompts" element={<MeusPrompts />} />

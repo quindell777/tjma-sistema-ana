@@ -5,7 +5,7 @@ import { currentUser, mainNav } from '@/data/navigation'
 import { Sidebar } from './Sidebar'
 
 function pageTitle(pathname: string) {
-  if (pathname === '/') return 'Painel do PJe'
+  if (pathname === '/inicio') return 'Painel do PJe'
   return mainNav.find((n) => n.path === pathname)?.label ?? 'Sistema ANA'
 }
 

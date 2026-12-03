@@ -24,7 +24,7 @@ export interface NavItem {
 }
 
 export const mainNav: NavItem[] = [
-  { path: '/', label: 'Home', icon: Home, ready: true },
+  { path: '/inicio', label: 'Home', icon: Home, ready: true },
   { path: '/credenciais', label: 'Credenciais', icon: KeyRound },
   { path: '/meu-status', label: 'Meu status', icon: Wallet },
   { path: '/assistente', label: 'Assistente ANA', icon: MessageCircle, ready: true },

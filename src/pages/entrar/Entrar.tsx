@@ -14,7 +14,7 @@ export function Entrar() {
   function submit(e: FormEvent) {
     e.preventDefault()
     setLoading(true)
-    setTimeout(() => navigate('/'), 900)
+    setTimeout(() => navigate('/inicio'), 900)
   }
 
   return (

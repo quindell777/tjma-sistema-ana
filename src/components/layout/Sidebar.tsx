@@ -90,7 +90,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
             <li key={path}>
               <NavLink
                 to={path}
-                end={path === '/'}
+                end={path === '/inicio'}
                 title={collapsed ? label : undefined}
                 className={({ isActive }) =>
                   cn(
