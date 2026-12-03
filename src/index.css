@@ -1,0 +1,154 @@
+/*
+ * Steep — "serif analytics on warm paper"
+ * Tokens de design.md. Signifier → Source Serif 4, Sohne → Inter (variável, permite 430/450/480).
+ */
+@import '@fontsource/source-serif-4/400.css';
+@import '@fontsource/source-serif-4/400-italic.css';
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@theme static {
+  /* Neutros — amostrados das telas originais (texto #252e36, fundo #f0f1f5, linhas #e5e7e9) */
+  --color-ink-black: #222b33;
+  --color-paper-white: #ffffff;
+  --color-mist-gray: #eef0f3;
+  --color-fog-white: #f7f8fa;
+  --color-slate-gray: #6f7884;
+  --color-ash-gray: #959ba5;
+  --color-smoke-gray: #a5abb4;
+  --color-hairline: #e5e7e9;
+
+  /* Marca ANA — azul institucional amostrado: barra #1d84c5, avatar/WhatsApp #1a8ad5, números #1e6b9a */
+  --color-brand-50: #edf5fc;
+  --color-brand-100: #dbeaf7;
+  --color-brand-200: #b7d6ef;
+  --color-brand-300: #86bde4;
+  --color-brand-400: #4ea3db;
+  --color-brand-500: #1a8ad5;
+  --color-brand-600: #1d84c5;
+  --color-brand-700: #1e6b9a;
+  --color-brand-800: #1a5a80;
+  --color-brand-900: #133f5c;
+
+  /*
+   * Azuis harmônicos (análogos ao azul da marca) — substituem o antigo laranja.
+   * sky = azul-céu claro, indigo = azul-violeta; ambos validados com o azul profundo para daltonismo.
+   */
+  --color-sky-50: #eef8fe;
+  --color-sky-100: #d8effc;
+  --color-sky-400: #4cb3e8;
+  --color-sky-600: #1f8fc9;
+  --color-indigo-50: #f1f0fd;
+  --color-indigo-400: #6d5fdc;
+  --color-indigo-700: #3f35a8;
+
+  /* Estado — verde dos indicadores "Ativo" (#1aa04f) */
+  --color-success: #1aa04f;
+  --color-success-50: #e6f5ec;
+  --color-success-700: #137a3c;
+
+  /* Superfícies do app */
+  --color-canvas: #f0f1f5;
+  --color-line: #e5e7e9;
+
+  /* Tokens semânticos do shadcn → paleta ANA (componentes do registro @spell usam estes nomes) */
+  --color-background: var(--color-paper-white);
+  --color-foreground: var(--color-ink-black);
+  --color-muted: var(--color-mist-gray);
+  --color-muted-foreground: var(--color-slate-gray);
+  --color-primary: var(--color-brand-600);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-mist-gray);
+  --color-secondary-foreground: var(--color-ink-black);
+  --color-destructive: #c22f30;
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-brand-500);
+
+  /* Famílias */
+  --font-serif: 'Signifier', 'Source Serif 4', 'Tiempos Headline', ui-serif, Georgia, serif;
+  --font-sans: 'Sohne', 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Escala tipográfica */
+  --text-caption: 15px;
+  --text-caption--line-height: 1.5;
+  --text-body: 17px;
+  --text-body--line-height: 1.35;
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 1.35;
+  --text-subheading: 22px;
+  --text-subheading--line-height: 1.5;
+  --text-heading-sm: 26px;
+  --text-heading-sm--line-height: 1.18;
+  --text-heading-sm--letter-spacing: -0.23px;
+  --text-heading: 44px;
+  --text-heading--line-height: 1.3;
+  --text-heading--letter-spacing: -0.66px;
+  --text-heading-lg: 64px;
+  --text-heading-lg--line-height: 1.3;
+  --text-heading-lg--letter-spacing: -0.96px;
+  --text-display: 90px;
+  --text-display--line-height: 1.3;
+  --text-display--letter-spacing: -2.25px;
+
+  /* Pesos intermediários (Sohne) */
+  --font-weight-w430: 430;
+  --font-weight-w450: 450;
+  --font-weight-w480: 480;
+
+  /* Raios */
+  --radius-image: 12px;
+  --radius-input: 16px;
+  --radius-card-sm: 16px;
+  --radius-card-elevated: 20px;
+  --radius-card: 24px;
+
+  /*
+   * Sombras em cores RELATIVAS: derivadas da própria paleta com `oklch(from …)`.
+   * A sombra neutra vem do azul-escuro da marca (brand-900), não do preto — fica "da mesma família"
+   * da interface. As sombras coloridas (brand / brand-soft) acompanham o elemento que as projeta.
+   */
+  --shadow-hairline: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.07);
+  --shadow-popover: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.07), 0 4px 24px 0 oklch(from var(--color-brand-900) l c h / 0.1);
+  --shadow-modal: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.07), 0 12px 40px 0 oklch(from var(--color-brand-900) l c h / 0.14);
+  --shadow-artifact: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.06), 0 20px 25px -5px oklch(from var(--color-brand-900) l c h / 0.12), 0 8px 10px -6px oklch(from var(--color-brand-900) l c h / 0.1);
+  --shadow-brand: 0 1px 2px 0 oklch(from var(--color-brand-700) l c h / 0.3), 0 6px 16px -6px oklch(from var(--color-brand-500) l c h / 0.55);
+  --shadow-brand-soft: 0 1px 2px 0 oklch(from var(--color-brand-700) l c h / 0.1), 0 12px 32px -12px oklch(from var(--color-brand-500) l c h / 0.4);
+  --shadow-avatar: 0 0 0 2px var(--color-paper-white), 0 2px 8px -2px oklch(from var(--color-brand-700) l c h / 0.5);
+
+  /* Layout */
+  --container-page: 1200px;
+  --spacing-section: 80px;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink-black);
+    background: var(--color-paper-white);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1, h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  ::placeholder {
+    color: var(--color-smoke-gray);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink-black);
+    outline-offset: 2px;
+  }
+}

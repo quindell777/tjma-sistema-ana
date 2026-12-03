@@ -1,0 +1,12 @@
+/** Componentes do registro @spell (spell.sh), adaptados à paleta ANA. */
+export * from './badge'
+export * from './bars-spinner'
+export * from './blur-reveal'
+export * from './chart'
+export * from './copy-button'
+export { default as FallbackAvatar } from './fallback-avatar'
+export * from './kbd'
+export { LabelInput } from './label-input'
+export { ShimmerText } from './shimmer-text'
+export * from './words-stagger'
+export * from './perspective-book'
