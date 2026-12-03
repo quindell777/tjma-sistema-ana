@@ -3,12 +3,10 @@ import { Link, useLocation } from 'react-router-dom'
 import { Footer } from '@/components/layout'
 import { BlurReveal } from '@/components/spell'
 import { mainNav } from '@/data/navigation'
-import { versionBase } from '@/versions/shared/paths'
 
 export function EmDesenvolvimento() {
   const { pathname } = useLocation()
-  const base = versionBase(pathname)
-  const item = mainNav.find((n) => base + n.path === pathname)
+  const item = mainNav.find((n) => n.path === pathname)
   const title = pathname === '/sair' ? 'Sair' : (item?.label ?? 'Página')
 
   return (
@@ -26,10 +24,10 @@ export function EmDesenvolvimento() {
             Esta área ainda está sendo construída. Enquanto isso, o Painel do PJe, o Assistente ANA, os prompts e o Painel de indicadores já estão disponíveis.
           </p>
           <div className="mt-2 flex gap-3">
-            <Link to={`${base}/inicio`} className="inline-flex h-11 items-center rounded-full bg-brand-600 px-5 text-paper-white hover:bg-brand-700">
+            <Link to="/inicio" className="inline-flex h-11 items-center rounded-full bg-brand-600 px-5 text-paper-white hover:bg-brand-700">
               Ir para o painel
             </Link>
-            <Link to={`${base}/assistente`} className="inline-flex h-11 items-center rounded-full border border-line bg-paper-white px-5 hover:border-ink-black/30">
+            <Link to="/assistente" className="inline-flex h-11 items-center rounded-full border border-line bg-paper-white px-5 hover:border-ink-black/30">
               Abrir Assistente
             </Link>
           </div>
